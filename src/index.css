@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Force spacing utilities */
+@layer utilities {
+  .p-7 { padding: 1.75rem !important; }
+  .p-9 { padding: 2.25rem !important; }
+  .p-6 { padding: 1.5rem !important; }
+  .p-10 { padding: 2.5rem !important; }
+  .p-12 { padding: 3rem !important; }
+  .mb-5 { margin-bottom: 1.25rem !important; }
+  .mb-8 { margin-bottom: 2rem !important; }
+  .mb-10 { margin-bottom: 2.5rem !important; }
+  .mt-8 { margin-top: 2rem !important; }
+  .mt-10 { margin-top: 2.5rem !important; }
+  .gap-5 { gap: 1.25rem !important; }
+  .gap-6 { gap: 1.5rem !important; }
+  .pt-8 { padding-top: 2rem !important; }
+}
+
+/* Fix input vertical alignment */
+input[type="text"] {
+  line-height: 1.5 !important;
+  vertical-align: middle !important;
+}
+
+input[type="text"]::placeholder {
+  line-height: 1.5 !important;
+  vertical-align: middle !important;
+  opacity: 1 !important;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
